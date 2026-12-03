@@ -182,7 +182,7 @@ Pick whichever matches your OS. You only need to do this once.
 **macOS (Homebrew):**
 
 ```bash
-brew install node@20 postgresql@14 redis
+brew install node@24 postgresql@14 redis
 brew services start postgresql@14
 brew services start redis
 ```
@@ -193,8 +193,8 @@ brew services start redis
 sudo apt update
 sudo apt install -y postgresql postgresql-contrib redis-server
 sudo systemctl enable --now postgresql redis-server
-# Install Node 20 LTS from NodeSource (Ubuntu's apt node is too old)
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+# Install Node 24 LTS from NodeSource (Ubuntu's apt node is too old)
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
@@ -204,8 +204,8 @@ sudo apt install -y nodejs
 sudo dnf install -y postgresql15-server postgresql15 redis6
 sudo postgresql-setup --initdb
 sudo systemctl enable --now postgresql redis6
-# Node 20 via NodeSource
-curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
+# Node 24 via NodeSource
+curl -fsSL https://rpm.nodesource.com/setup_24.x | sudo bash -
 sudo dnf install -y nodejs
 ```
 
@@ -486,7 +486,7 @@ If you're extending the "real product chat," edit `/chat`. If you're extending t
 
 | Layer          | Technology                                              |
 |----------------|---------------------------------------------------------|
-| Backend        | Express.js, Node.js 23                                  |
+| Backend        | Express.js, Node.js 24                                  |
 | Database       | PostgreSQL (Sequelize ORM)                              |
 | Cache/Sessions | Redis                                                   |
 | AI             | AWS Bedrock · OpenAI · Anthropic API (pluggable)        |
