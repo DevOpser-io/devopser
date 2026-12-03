@@ -120,7 +120,7 @@ After the app is running, the human will usually want one or more of:
 
 ```
 /
-├── Dockerfile                   # Minimal node:23-slim image, runs on :8000
+├── Dockerfile                   # Minimal node:24.22.1-slim image, runs on :8000
 ├── README.md                    # Human onboarding (prereqs, local dev, features)
 ├── SELF_HOSTING.md              # Human self-hosting guide (DB, Redis, Bedrock, Secrets Manager)
 ├── AGENTS.md                    # ← you are here

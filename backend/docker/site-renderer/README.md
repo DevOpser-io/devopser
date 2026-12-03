@@ -130,7 +130,7 @@ docker run -p 8080:80 \
 ### PR.AC - Access Control
 - Container runs as non-root user (UID 1001)
 - No shell access required
-- Minimal base image (node:18-alpine)
+- Minimal base image (node:24.22.1-alpine)
 
 ### PR.DS - Data Security
 - HTTPS termination at Lightsail load balancer
