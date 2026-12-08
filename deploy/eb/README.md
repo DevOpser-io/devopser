@@ -97,7 +97,7 @@ instance profile is missing `bedrock:InvokeModel`. Verify:
 
 ```bash
 aws bedrock list-foundation-models --region us-east-1 \
-  | grep anthropic.claude-sonnet-4-5
+  | grep anthropic.claude-sonnet-5-5
 ```
 
 ## Not covered

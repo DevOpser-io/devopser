@@ -4,6 +4,7 @@
  */
 const dotenv = require('dotenv');
 const { SecretsManagerClient, GetSecretValueCommand } = require('@aws-sdk/client-secrets-manager');
+const { DEFAULT_CLAUDE_MODEL_ID, upgradeModelId } = require('../services/claudeModel');
 
 // Load environment variables from .env file
 dotenv.config({ path: require('path').resolve(__dirname, '../../.env') });
@@ -112,7 +113,7 @@ module.exports = {
   // Amazon Bedrock settings
   bedrock: {
     region: process.env.REGION || 'us-east-1',
-    modelId: process.env.BEDROCK_MODEL_ID || 'us.anthropic.claude-sonnet-4-5-20250929-v1:0', // Using Claude Sonnet 4.5 inference profile
+    modelId: upgradeModelId(process.env.BEDROCK_MODEL_ID) || DEFAULT_CLAUDE_MODEL_ID, // Claude Sonnet 5.5 (US cross-region profile); a Sonnet 4.5 ID in the env is upgraded
     maxTokens: parseInt(process.env.MAX_TOKENS || '4096'),
     temperature: parseFloat(process.env.TEMPERATURE || '0.7'),
   },

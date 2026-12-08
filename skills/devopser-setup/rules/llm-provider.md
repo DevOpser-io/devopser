@@ -33,7 +33,7 @@ No pre-flight. Restart the server after editing `.env`.
 ```env
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...
-# ANTHROPIC_MODEL=claude-sonnet-4-5-20250929
+# ANTHROPIC_MODEL=claude-sonnet-5-5
 ```
 
 No pre-flight. Restart the server after editing `.env`.
@@ -50,7 +50,7 @@ Write only the non-secret bits to `.env`:
 ```env
 LLM_PROVIDER=bedrock
 REGION=us-east-1
-BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-4-5-20250929-v1:0
+BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-5-5
 ```
 
 ## MFA-protected IAM identity (Bedrock only — very common)

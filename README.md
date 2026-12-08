@@ -100,7 +100,7 @@ If you already know you want AWS Bedrock and you don't want the agent to ask you
 >
 > - LLM provider: AWS Bedrock
 > - Region: us-east-1
-> - Model: us.anthropic.claude-sonnet-4-5-20250929-v1:0
+> - Model: us.anthropic.claude-sonnet-5-5
 > - AWS credentials: use whatever I already have set up in my local AWS CLI.
 >   Run `aws sts get-caller-identity` first to confirm a working identity —
 >   if that succeeds, resolve credentials via
@@ -134,7 +134,7 @@ If you already know you want AWS Bedrock and you don't want the agent to ask you
 >
 > 1. ./scripts/setup.sh  (relay any prerequisite errors verbatim)
 > 2. Edit .env to set LLM_PROVIDER=bedrock, REGION=us-east-1,
->    BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-4-5-20250929-v1:0
+>    BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-5-5
 > 3. `eval "$(aws configure export-credentials --format env)"` (prepend
 >    `AWS_PROFILE=<name>` if my setup requires a named profile), then
 >    `npm run dev` in the same shell, backgrounded.
@@ -273,7 +273,7 @@ Open `.env` and pick an LLM provider. The chat and website-agent features go thr
 ```env
 LLM_PROVIDER=bedrock
 REGION=us-east-1
-# BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-4-5-20250929-v1:0
+# BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-5-5
 AWS_ACCESS_KEY_ID=your-access-key
 AWS_SECRET_ACCESS_KEY=your-secret-key
 ```
@@ -296,7 +296,7 @@ OPENAI_MODEL=gpt-4o-mini
 ```env
 LLM_PROVIDER=anthropic
 ANTHROPIC_API_KEY=sk-ant-...
-ANTHROPIC_MODEL=claude-sonnet-4-5-20250929
+ANTHROPIC_MODEL=claude-sonnet-5-5
 ```
 
 No code changes are needed to switch providers — just set `LLM_PROVIDER` and the matching API key, then restart. Shared tuning (`MAX_TOKENS`, `TEMPERATURE`) applies to all three.

@@ -3,6 +3,7 @@
  * Handles interactions with Amazon Bedrock AI models using the AWS SDK v3
  */
 const { BedrockRuntimeClient, InvokeModelCommand, InvokeModelWithResponseStreamCommand } = require('@aws-sdk/client-bedrock-runtime');
+const { prepareInvokeParams, responseText } = require('./claudeModel');
 const { STSClient, AssumeRoleCommand, GetCallerIdentityCommand } = require('@aws-sdk/client-sts');
 const config = require('../config');
 
@@ -253,24 +254,24 @@ class BedrockClient {
       
       if (!stream) {
         // For non-streaming responses
-        const command = new InvokeModelCommand({
+        const command = new InvokeModelCommand(prepareInvokeParams({
           modelId: this.modelId,
           contentType: 'application/json',
           accept: 'application/json',
           body: JSON.stringify(requestBody)
-        });
+        }));
         
         const response = await this.bedrockClient.send(command);
         const responseBody = JSON.parse(Buffer.from(response.body).toString('utf-8'));
         return responseBody;
       } else {
         // For streaming responses
-        const streamCommand = new InvokeModelWithResponseStreamCommand({
+        const streamCommand = new InvokeModelWithResponseStreamCommand(prepareInvokeParams({
           modelId: this.modelId,
           contentType: 'application/json',
           accept: 'application/json',
           body: JSON.stringify(requestBody)
-        });
+        }));
         
         const streamResponse = await this.bedrockClient.send(streamCommand);
         return streamResponse;
@@ -296,7 +297,7 @@ async function generateResponse(messages, options = {}) {
     const response = await bedrockClientInstance.createChatCompletion(messages, false);
     
     if (response && response.content && Array.isArray(response.content) && response.content.length > 0) {
-      return response.content[0].text;
+      return responseText(response.content);
     } else {
       console.error('Unexpected response format:', response);
       throw new Error('Unexpected response format from Bedrock');

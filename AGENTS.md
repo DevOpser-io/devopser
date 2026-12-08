@@ -64,7 +64,7 @@ or (Bedrock)
 ```env
 LLM_PROVIDER=bedrock
 REGION=us-east-1
-BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-4-5-20250929-v1:0
+BEDROCK_MODEL_ID=us.anthropic.claude-sonnet-5-5
 ```
 
 **Bedrock + MFA-protected IAM identity** (very common at real companies): the default profile's long-term keys will hit an explicit-deny from a `requireMFA`-style policy. Have the user export an MFA session into the shell **before** starting the server:
