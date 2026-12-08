@@ -6,6 +6,7 @@
  */
 
 const { BedrockRuntimeClient, ConverseCommand } = require('@aws-sdk/client-bedrock-runtime');
+const { prepareConverseParams } = require('./claudeModel');
 const { STSClient, AssumeRoleCommand, GetCallerIdentityCommand } = require('@aws-sdk/client-sts');
 const config = require('../config');
 const { WEBSITE_TOOLS, executeTool, getAgentSystemPrompt } = require('./websiteAgentTools');
@@ -124,7 +125,7 @@ async function processWithTools(userMessage, currentConfig = null, conversationH
     console.log(`[AgentV2] Iteration ${iteration}, messages: ${messages.length}`);
 
     try {
-      const response = await client.send(new ConverseCommand({
+      const response = await client.send(new ConverseCommand(prepareConverseParams({
         modelId: config.bedrock.modelId,
         messages,
         system: systemPrompt,
@@ -133,7 +134,7 @@ async function processWithTools(userMessage, currentConfig = null, conversationH
           maxTokens: config.bedrock.maxTokens || 4096,
           temperature: 0.7
         }
-      }));
+      })));
 
       const output = response.output;
       const stopReason = response.stopReason;

@@ -4,7 +4,7 @@
  * API key but no AWS setup.
  *
  * Required env: ANTHROPIC_API_KEY
- * Optional env: ANTHROPIC_MODEL (default: claude-sonnet-4-5-20250929)
+ * Optional env: ANTHROPIC_MODEL (default: claude-sonnet-5-5)
  *
  * The Anthropic client is constructed lazily on the first chat request so the
  * server can boot with an unconfigured key (e.g. right after `./scripts/setup.sh`
@@ -15,10 +15,15 @@ const Anthropic = require('@anthropic-ai/sdk');
 const config = require('../../config');
 
 function create() {
-  const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5-20250929';
+  const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
   const defaultSystemPrompt = config.chat.systemPrompt;
   const maxTokens = config.bedrock.maxTokens;
   const temperature = config.bedrock.temperature;
+  // Claude Sonnet 5.5 rejects a non-default temperature (HTTP 400) and thinks
+  // before answering unless told not to; keep older models as they were.
+  const modelSettings = /^claude-sonnet-5-5/.test(model)
+    ? { thinking: { type: 'between_tools' } }
+    : { temperature };
 
   let cachedClient = null;
   function getClient() {
@@ -60,7 +65,7 @@ function create() {
         system,
         messages: msgs,
         max_tokens: maxTokens,
-        temperature,
+        ...modelSettings,
       });
       const block = response.content?.find?.((c) => c.type === 'text');
       return block?.text || '';
@@ -73,7 +78,7 @@ function create() {
         system,
         messages: msgs,
         max_tokens: maxTokens,
-        temperature,
+        ...modelSettings,
         stream: true,
       });
       for await (const event of stream) {
